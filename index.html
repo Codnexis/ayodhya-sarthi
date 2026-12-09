@@ -6,11 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- Primary SEO -->
-  <title>AyodhyaSarthi | Your Digital Travel Companion For Ayodhya</title>
+  <title>Ayodhya Sarthi | Ayodhya Travel &amp; Pilgrimage Guide</title>
 
   <meta
     name="description"
-    content="AyodhyaSarthi - Explore Ayodhya tourist places, hotels, fare calculator, emergency services, local transport, temples and complete travel guidance."
+    content="Plan an Ayodhya visit with temple guides, an interactive map, transport tools and practical visitor information from Ayodhya Sarthi."
   />
 
   <meta
@@ -37,13 +37,14 @@
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Ayodhya Sarthi | Your Digital Travel Companion For Ayodhya" />
+  <meta property="og:title" content="Ayodhya Sarthi | Ayodhya Travel &amp; Pilgrimage Guide" />
   <meta
     property="og:description"
-    content="Explore Ayodhya tourist places, hotels, fare calculator, emergency services and complete travel guidance."
+    content="Plan an Ayodhya visit with temple guides, an interactive map, transport tools and practical visitor information from Ayodhya Sarthi."
   />
   <meta property="og:url" content="https://ayodhyasarthi.vercel.app/" />
   <meta property="og:site_name" content="Ayodhya Sarthi" />
+  <meta property="og:locale" content="en_IN" />
   <meta
     property="og:image"
     content="https://ayodhyasarthi.vercel.app/discription.png?v=1"
@@ -55,11 +56,11 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta
     name="twitter:title"
-    content="Ayodhya Sarthi | Your Digital Travel Companion For Ayodhya"
+    content="Ayodhya Sarthi | Ayodhya Travel &amp; Pilgrimage Guide"
   />
   <meta
     name="twitter:description"
-    content="Explore Ayodhya tourist places, hotels, fare calculator and complete travel guidance."
+    content="Plan an Ayodhya visit with temple guides, an interactive map, transport tools and practical visitor information."
   />
   <meta
     name="twitter:image"
@@ -259,34 +260,17 @@ SEARCH SECTION
             Find Your Destination
           </h2>
 
-          <form class="search-form">
-            <input type="text" placeholder="Search Tourist Place" />
+          <form class="search-form" action="places.html" method="get">
+            <input type="search" name="search" placeholder="Search places in Ayodhya" aria-label="Search tourist places" />
 
-            <select>
-              <option>Select Category</option>
-
-              <option>Temple</option>
-
-              <option>Historical Site</option>
-
-              <option>Riverfront</option>
-
-              <option>Museum</option>
+            <select name="category" aria-label="Filter by attraction type">
+              <option value="all">All attractions</option>
+              <option value="temple">Temples</option>
+              <option value="heritage">Heritage</option>
+              <option value="riverfront">Riverfront</option>
             </select>
 
-            <select>
-              <option>Travel Type</option>
-
-              <option>Family</option>
-
-              <option>Pilgrimage</option>
-
-              <option>Solo</option>
-
-              <option>Group Tour</option>
-            </select>
-
-            <button type="button" class="btn btn-primary">Search</button>
+            <button type="submit" class="btn btn-primary">Search</button>
           </form>
         </div>
       </div>
@@ -408,11 +392,10 @@ WHY CHOOSE US
           <div class="feature-box">
             <i class="fas fa-hotel"></i>
 
-            <h3>Verified Hotels</h3>
+            <h3>Accommodation Search</h3>
 
             <p>
-              Find trusted hotels, guest houses and dharamshalas with complete
-              information, ratings and contact details.
+              Search current external listings and confirm prices and facilities directly with each provider.
             </p>
           </div>
 
@@ -422,8 +405,7 @@ WHY CHOOSE US
             <h3>Fare Calculator</h3>
 
             <p>
-              Estimate transportation charges before starting your journey and
-              avoid overcharging.
+              Calculate an estimate using the distance and rates quoted by your transport provider.
             </p>
           </div>
 
@@ -433,8 +415,7 @@ WHY CHOOSE US
             <h3>Tourist Assistance</h3>
 
             <p>
-              Access tourist help services and emergency contacts whenever you
-              need support.
+              Find published emergency numbers and visitor information in one place.
             </p>
           </div>
         </div>
@@ -461,8 +442,7 @@ SERVICES
             <h3>Temple Information</h3>
 
             <p>
-              Detailed information about temples, darshan timings, visitor
-              guidelines and nearby attractions.
+              Read introductory guides and confirm changing darshan details with official sources.
             </p>
           </div>
 
@@ -483,8 +463,7 @@ SERVICES
             <h3>Hotel Booking Guide</h3>
 
             <p>
-              Compare accommodations and find comfortable stays according to
-              your budget.
+              Search external accommodation listings; this site does not take bookings.
             </p>
           </div>
 
@@ -505,8 +484,7 @@ SERVICES
             <h3>Safety Assistance</h3>
 
             <p>
-              Quick access to emergency contacts, hospitals and police
-              assistance.
+              Find emergency call options and current hospital listings from an external map search.
             </p>
           </div>
 
@@ -516,8 +494,7 @@ SERVICES
             <h3>Complaint Portal</h3>
 
             <p>
-              Report fare disputes or service issues through a dedicated
-              complaint system.
+              Prepare an email draft about a travel-service issue. This site does not file official complaints.
             </p>
           </div>
         </div>
@@ -566,81 +543,25 @@ FEATURED HOTELS
 
     <section class="section">
       <div class="container">
-        <h2 class="section-title">Featured Hotels</h2>
+        <h2 class="section-title">Find a Place to Stay</h2>
 
         <p class="section-subtitle">
-          Popular accommodation options for tourists visiting Ayodhya.
+          Search current accommodation listings and confirm all details directly with the provider.
         </p>
 
         <div class="card-grid">
-          <div class="hotel-card">
-            <div class="card-image">
-              <img
-                src="royalhotel.png"
-                alt="Hotel"
-              />
-            </div>
-
-            <div class="hotel-details">
-              <h3>Royal Heritage Hotel</h3>
-
-              <p>
-                Comfortable luxury stay near Ram Janmabhoomi with modern
-                facilities.
-              </p>
-
-              <div class="hotel-meta">
-                <span class="badge"> ⭐ 4.8 Rating </span>
-
-                <span class="badge"> ₹3500 - ₹6500 </span>
-              </div>
+          <div class="card">
+            <div class="card-content">
+              <h3>Hotels and guest houses</h3>
+              <p>Browse current map listings. Ayodhya Sarthi does not verify ratings, rates or availability.</p>
+              <a class="btn btn-primary" href="hotels.html">Search accommodation</a>
             </div>
           </div>
-
-          <div class="hotel-card">
-            <div class="card-image">
-              <img
-                src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa"
-                alt="Hotel"
-              />
-            </div>
-
-            <div class="hotel-details">
-              <h3>Saryu Residency</h3>
-
-              <p>
-                Premium family-friendly hotel with excellent hospitality and
-                location.
-              </p>
-
-              <div class="hotel-meta">
-                <span class="badge"> ⭐ 4.6 Rating </span>
-
-                <span class="badge"> ₹2800 - ₹5000 </span>
-              </div>
-            </div>
-          </div>
-
-          <div class="hotel-card">
-            <div class="card-image">
-              <img
-                src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267"
-                alt="Hotel"
-              />
-            </div>
-
-            <div class="hotel-details">
-              <h3>Ramayana Palace</h3>
-
-              <p>
-                Elegant accommodation with traditional Ayodhya-inspired design.
-              </p>
-
-              <div class="hotel-meta">
-                <span class="badge"> ⭐ 4.7 Rating </span>
-
-                <span class="badge"> ₹3000 - ₹5500 </span>
-              </div>
+          <div class="card">
+            <div class="card-content">
+              <h3>Dharamshalas</h3>
+              <p>Check eligibility, facilities and current charges with the accommodation provider.</p>
+              <a class="btn btn-secondary" href="hotels.html">View stay options</a>
             </div>
           </div>
         </div>
@@ -665,8 +586,7 @@ TRAVEL GUIDE
               <h3>Best Time To Visit</h3>
 
               <p>
-                October to March is considered the best period to visit Ayodhya.
-                The weather remains pleasant and ideal for sightseeing.
+                Weather and crowd conditions vary. Check a current forecast and local advisories before planning your visit.
               </p>
             </div>
           </div>
@@ -676,8 +596,7 @@ TRAVEL GUIDE
               <h3>Local Transportation</h3>
 
               <p>
-                Auto-rickshaws, e-rickshaws, taxis and buses are easily
-                available throughout the city.
+                Transport availability and fares can vary by location and date. Confirm directly with the operator.
               </p>
             </div>
           </div>
@@ -697,47 +616,38 @@ TRAVEL GUIDE
     </section>
 
     <!-- ======================
-TESTIMONIALS
+PLAN YOUR VISIT
 ====================== -->
 
     <section class="section">
       <div class="container">
-        <h2 class="section-title">What Tourists Say</h2>
+        <h2 class="section-title">Plan Your Visit</h2>
 
-        <p class="section-subtitle">Experiences shared by visitors.</p>
+        <p class="section-subtitle">Useful tools for checking attractions, routes and safety information.</p>
 
         <div class="card-grid">
-          <div class="testimonial">
-            <img src="vivek.jpg" />
-
-            <h3>Vivek Shah</h3>
-
-            <p>
-              Ayodhya Sarthi helped me find important temples and hotels easily.
-              The fare calculator was extremely useful.
-            </p>
+          <div class="card">
+            <div class="card-content">
+              <h3>Explore the map</h3>
+              <p>View the listed attractions and request a road route between them.</p>
+              <a href="map.html" class="btn btn-primary">Open map</a>
+            </div>
           </div>
 
-          <div class="testimonial">
-            <img src="priya.png" alt="turist-priya" />
-
-            <h3>Priya Sahu</h3>
-
-            <p>
-              The live map and tourist information made our family pilgrimage
-              much easier and more enjoyable.
-            </p>
+          <div class="card">
+            <div class="card-content">
+              <h3>Read place guides</h3>
+              <p>Browse introductory information about temples and visitor destinations.</p>
+              <a href="places.html" class="btn btn-primary">Browse places</a>
+            </div>
           </div>
 
-          <div class="testimonial">
-            <img src="amit.png" />
-
-            <h3>Amit Singh</h3>
-
-            <p>
-              Beautiful interface and very helpful resources for travelers
-              visiting Ayodhya.
-            </p>
+          <div class="card">
+            <div class="card-content">
+              <h3>Check emergency contacts</h3>
+              <p>This site is not an emergency service. Call 112 in immediate danger.</p>
+              <a href="emergency.html" class="btn btn-primary">Safety information</a>
+            </div>
           </div>
         </div>
       </div>
@@ -760,9 +670,7 @@ FAQ SECTION
           </div>
 
           <div class="faq-answer">
-            October to March is generally considered the best time because the
-            weather remains pleasant and suitable for sightseeing and pilgrimage
-            activities.
+            Visiting conditions vary throughout the year. Check a current forecast and local advisories before travelling.
           </div>
         </div>
 
@@ -770,9 +678,7 @@ FAQ SECTION
           <div class="faq-question">How can I reach Ram Janmabhoomi?</div>
 
           <div class="faq-answer">
-            You can reach Ram Janmabhoomi through local auto-rickshaws,
-            e-rickshaws, taxis and public transportation available throughout
-            Ayodhya.
+            Use a current map and confirm local transport availability and fares directly with operators.
           </div>
         </div>
 
@@ -782,8 +688,7 @@ FAQ SECTION
           </div>
 
           <div class="faq-answer">
-            Yes, numerous hotels, guest houses and dharamshalas are available
-            near Ram Janmabhoomi, Hanuman Garhi and other major attractions.
+            Use the accommodation search page to view current external listings. Confirm availability and terms with providers.
           </div>
         </div>
 
@@ -793,8 +698,7 @@ FAQ SECTION
           </div>
 
           <div class="faq-answer">
-            Yes. Use the Fare Calculator section to estimate taxi,
-            auto-rickshaw, e-rickshaw and bus fares.
+            Yes. Enter the distance and rates quoted by your transport provider in the fare calculator.
           </div>
         </div>
 
@@ -802,56 +706,51 @@ FAQ SECTION
           <div class="faq-question">Is emergency assistance available?</div>
 
           <div class="faq-answer">
-            Yes. Ayodhya Sarthi provides emergency contacts including police,
-            ambulance, fire brigade and tourist helpline information.
+            For immediate danger in India, call 112. Ayodhya Sarthi is an information website, not an emergency service.
           </div>
         </div>
       </div>
     </section>
 
     <!-- ======================
-LATEST UPDATES
+BEFORE YOU TRAVEL
 ====================== -->
 
     <section class="section">
       <div class="container">
-        <h2 class="section-title">Latest Updates</h2>
+        <h2 class="section-title">Before You Travel</h2>
 
         <p class="section-subtitle">
-          Stay informed with recent tourism developments and important
-          announcements.
+          Confirm time-sensitive information with official sources and local providers.
         </p>
 
         <div class="card-grid">
           <div class="card">
             <div class="card-content">
-              <h3>Ram Mandir Visitor Advisory</h3>
+              <h3>Temple information</h3>
 
               <p>
-                Visitors are advised to arrive early during weekends and
-                festivals due to increased pilgrim footfall.
+                Darshan arrangements and access rules can change. Check the temple trust's official information before travelling.
               </p>
             </div>
           </div>
 
           <div class="card">
             <div class="card-content">
-              <h3>Enhanced Tourist Facilities</h3>
+              <h3>Accommodation details</h3>
 
               <p>
-                New tourist information kiosks and guidance centers have been
-                established across key locations.
+                Verify the address, facilities, price and booking terms directly with the accommodation provider.
               </p>
             </div>
           </div>
 
           <div class="card">
             <div class="card-content">
-              <h3>Improved Transport Services</h3>
+              <h3>Transport fares</h3>
 
               <p>
-                Additional e-rickshaw and shuttle services are now available
-                near major tourist attractions.
+                Transport costs and availability vary. Agree on the fare with your operator before beginning a trip.
               </p>
             </div>
           </div>
@@ -860,28 +759,21 @@ LATEST UPDATES
     </section>
 
     <!-- ======================
-NEWSLETTER
+CONTACT
 ====================== -->
 
     <section class="section">
       <div class="container">
         <div class="form-box">
-          <h2 style="text-align: center; color: #8b0000; margin-bottom: 15px">
-            Subscribe To Our Newsletter
-          </h2>
+          <h2 style="text-align: center; color: #8b0000; margin-bottom: 15px">Questions or corrections?</h2>
 
           <p style="text-align: center; margin-bottom: 25px">
-            Get travel updates, tourism news, hotel recommendations and
-            important announcements.
+            Send feedback about the website or report information that may be out of date.
           </p>
 
-          <form class="search-form">
-            <input type="text" placeholder="Your Name" />
-
-            <input type="email" placeholder="Your Email Address" />
-
-            <button type="submit" class="btn btn-primary">Subscribe</button>
-          </form>
+          <div style="text-align: center">
+            <a href="contact.html" class="btn btn-primary">Contact Ayodhya Sarthi</a>
+          </div>
         </div>
       </div>
     </section>

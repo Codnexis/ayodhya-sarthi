@@ -4,12 +4,24 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Complaint Portal | Ayodhya Sarthi</title>
+    <title>Tourist Complaint Guide | Ayodhya Sarthi</title>
 
     <meta
       name="description"
-      content="Register transport fare complaints, tourist service issues and travel-related grievances in Ayodhya."
+      content="Prepare a travel-service complaint for Ayodhya Sarthi by email. This static website has no complaint backend; review and send the email yourself."
     />
+    <meta name="robots" content="noindex, follow" />
+    <link rel="canonical" href="https://ayodhyasarthi.vercel.app/complaint.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ayodhya Sarthi" />
+    <meta property="og:title" content="Tourist Complaint Guide | Ayodhya Sarthi" />
+    <meta property="og:description" content="Prepare a travel-service complaint for Ayodhya Sarthi by email. Review and send it yourself; this site has no complaint backend." />
+    <meta property="og:url" content="https://ayodhyasarthi.vercel.app/complaint.html" />
+    <meta property="og:image" content="https://ayodhyasarthi.vercel.app/discription.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Tourist Complaint Guide | Ayodhya Sarthi" />
+    <meta name="twitter:description" content="Prepare a travel-service complaint by email; no complaint backend is connected." />
+    <meta name="twitter:image" content="https://ayodhyasarthi.vercel.app/discription.png" />
 
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="lang.css">
@@ -78,37 +90,43 @@
         <h2 class="section-title">Register Your Complaint</h2>
 
         <p class="section-subtitle">
-          Fill out the form below with accurate details so our support team can
-          review your complaint and take appropriate action.
+          This static website has no complaint-submission backend. The form only prepares an email draft to Ayodhya Sarthi; it does not file an official complaint or guarantee a response.
         </p>
 
         <div class="form-box">
           <form id="complaintForm">
             <div class="form-grid">
               <div class="form-group">
-                <label> Tourist Name </label>
+                <label for="touristName">Tourist Name</label>
 
                 <input
                   type="text"
                   id="touristName"
+                  name="touristName"
                   placeholder="Enter Full Name"
+                  minlength="3"
+                  maxlength="100"
                   required
                 />
               </div>
 
               <div class="form-group">
-                <label> Mobile Number </label>
+                <label for="mobileNumber">Mobile Number</label>
 
                 <input
                   type="tel"
                   id="mobileNumber"
+                  name="mobileNumber"
                   placeholder="Enter Mobile Number"
+                  inputmode="numeric"
+                  pattern="[0-9]{10}"
+                  maxlength="10"
                   required
                 />
               </div>
 
               <div class="form-group">
-                <label> Vehicle Number </label>
+                <label for="vehicleNumber">Vehicle Number</label>
 
                 <input
                   type="text"
@@ -118,36 +136,40 @@
               </div>
 
               <div class="form-group">
-                <label> Driver Name </label>
+                <label for="driverName">Driver Name</label>
 
                 <input type="text" id="driverName" placeholder="Driver Name" />
               </div>
 
               <div class="form-group">
-                <label> Charged Fare (₹) </label>
+                <label for="chargedFare">Charged Fare (₹)</label>
 
                 <input
                   type="number"
                   id="chargedFare"
+                  min="0"
+                  step="0.01"
                   placeholder="Fare Charged"
                 />
               </div>
 
               <div class="form-group">
-                <label> Expected Fare (₹) </label>
+                <label for="expectedFare">Expected Fare (₹)</label>
 
                 <input
                   type="number"
                   id="expectedFare"
+                  min="0"
+                  step="0.01"
                   placeholder="Expected Fare"
                 />
               </div>
 
               <div class="form-group">
-                <label> Complaint Type </label>
+                <label for="complaintType">Complaint Type</label>
 
-                <select id="complaintType">
-                  <option>Select Complaint Type</option>
+                <select id="complaintType" name="complaintType" required>
+                  <option value="" selected disabled>Select complaint type</option>
 
                   <option>Overcharging</option>
 
@@ -166,24 +188,28 @@
               </div>
 
               <div class="form-group">
-                <label> Upload Evidence Image </label>
+                <label for="uploadImage">Upload Evidence Image</label>
 
                 <input type="file" id="uploadImage" accept="image/*" />
               </div>
             </div>
 
             <div class="form-group">
-              <label> Complaint Description </label>
+              <label for="description">Complaint Description</label>
 
               <textarea
                 id="description"
+                name="description"
                 placeholder="Provide complete details of your complaint..."
+                minlength="20"
+                maxlength="2000"
                 required
               ></textarea>
             </div>
 
             <img
               id="previewImage"
+              alt="Preview of complaint evidence image"
               style="
                 display: none;
                 max-width: 300px;
@@ -193,8 +219,9 @@
             />
 
             <button type="submit" class="btn btn-primary">
-              Submit Complaint
+              Prepare Email Draft
             </button>
+            <p id="complaintStatus" class="form-status" role="status" aria-live="polite"></p>
           </form>
         </div>
       </div>
@@ -212,8 +239,7 @@
               <h3>1. Complaint Registration</h3>
 
               <p>
-                Submit complete complaint details through the online complaint
-                portal.
+                Review the details and use the button to prepare an email draft.
               </p>
             </div>
           </div>
@@ -223,8 +249,7 @@
               <h3>2. Verification Process</h3>
 
               <p>
-                Our support team reviews the complaint and verifies the
-                submitted information.
+                The draft is not sent automatically; check the recipient and contents before sending.
               </p>
             </div>
           </div>
@@ -234,8 +259,7 @@
               <h3>3. Investigation</h3>
 
               <p>
-                Authorities investigate the reported issue and gather necessary
-                evidence.
+                This website is not a government complaint service and cannot investigate or track a complaint.
               </p>
             </div>
           </div>

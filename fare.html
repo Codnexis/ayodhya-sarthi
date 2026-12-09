@@ -4,12 +4,24 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Fare Calculator | Ayodhya Sarthi</title>
+    <title>Transport Cost Calculator | Ayodhya Sarthi</title>
 
     <meta
       name="description"
-      content="Calculate Auto, E-Rickshaw, Taxi and Bus fares in Ayodhya."
+      content="Estimate transport costs in Ayodhya using the distance and fare rates quoted by your driver. Rates are not provided or verified by this site."
     />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://ayodhyasarthi.vercel.app/fare.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ayodhya Sarthi" />
+    <meta property="og:title" content="Transport Cost Calculator | Ayodhya Sarthi" />
+    <meta property="og:description" content="Estimate transport costs in Ayodhya using the distance and fare rates quoted by your driver. Rates are not provided or verified by this site." />
+    <meta property="og:url" content="https://ayodhyasarthi.vercel.app/fare.html" />
+    <meta property="og:image" content="https://ayodhyasarthi.vercel.app/discription.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Transport Cost Calculator | Ayodhya Sarthi" />
+    <meta name="twitter:description" content="Use driver-quoted rates and your route distance to estimate transport costs in Ayodhya." />
+    <meta name="twitter:image" content="https://ayodhyasarthi.vercel.app/discription.png" />
 
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="lang.css">
@@ -77,52 +89,55 @@
         <h2 class="section-title">Transportation Fare Calculator</h2>
 
         <p class="section-subtitle">
-          Select your travel route and distance to estimate transportation
-          charges.
+          This tool has no verified local fare data. Enter the base and per-kilometre rates quoted by your transport provider to calculate an estimate.
         </p>
 
         <div class="form-box">
           <div class="form-grid">
             <div class="form-group">
-              <label> From Location </label>
-
-              <select id="fromLocation">
-                <option>Ram Janmabhoomi</option>
-                <option>Hanuman Garhi</option>
-                <option>Kanak Bhawan</option>
-                <option>Ram Ki Paidi</option>
-                <option>Guptar Ghat</option>
-                <option>Ayodhya Dham Railway Station</option>
-                <option>Ayodhya Airport</option>
-              </select>
+              <label for="distance">Trip distance (km)</label>
+              <input type="number" id="distance" min="0.1" step="0.1" inputmode="decimal" placeholder="Enter distance" required />
             </div>
-
             <div class="form-group">
-              <label> To Location </label>
-
-              <select id="toLocation">
-                <option>Ram Janmabhoomi</option>
-                <option>Hanuman Garhi</option>
-                <option>Kanak Bhawan</option>
-                <option>Ram Ki Paidi</option>
-                <option>Guptar Ghat</option>
-                <option>Ayodhya Dham Railway Station</option>
-                <option>Ayodhya Airport</option>
-              </select>
+              <label for="autoBaseFare">Auto base fare (₹)</label>
+              <input type="number" id="autoBaseFare" min="0" step="0.01" inputmode="decimal" placeholder="Quoted base fare" required />
             </div>
-
             <div class="form-group">
-              <label> Distance (KM) </label>
-
-              <input type="number" id="distance" placeholder="Enter Distance" />
+              <label for="autoRate">Auto fare per km (₹)</label>
+              <input type="number" id="autoRate" min="0" step="0.01" inputmode="decimal" placeholder="Quoted rate per km" required />
+            </div>
+            <div class="form-group">
+              <label for="erickshawBaseFare">E-rickshaw base fare (₹)</label>
+              <input type="number" id="erickshawBaseFare" min="0" step="0.01" inputmode="decimal" placeholder="Quoted base fare" required />
+            </div>
+            <div class="form-group">
+              <label for="erickshawRate">E-rickshaw fare per km (₹)</label>
+              <input type="number" id="erickshawRate" min="0" step="0.01" inputmode="decimal" placeholder="Quoted rate per km" required />
+            </div>
+            <div class="form-group">
+              <label for="taxiBaseFare">Taxi base fare (₹)</label>
+              <input type="number" id="taxiBaseFare" min="0" step="0.01" inputmode="decimal" placeholder="Quoted base fare" required />
+            </div>
+            <div class="form-group">
+              <label for="taxiRate">Taxi fare per km (₹)</label>
+              <input type="number" id="taxiRate" min="0" step="0.01" inputmode="decimal" placeholder="Quoted rate per km" required />
+            </div>
+            <div class="form-group">
+              <label for="busBaseFare">Bus base fare (₹)</label>
+              <input type="number" id="busBaseFare" min="0" step="0.01" inputmode="decimal" placeholder="Quoted base fare" required />
+            </div>
+            <div class="form-group">
+              <label for="busRate">Bus fare per km (₹)</label>
+              <input type="number" id="busRate" min="0" step="0.01" inputmode="decimal" placeholder="Quoted rate per km" required />
             </div>
           </div>
 
           <div style="margin-top: 20px">
-            <button onclick="calculateFare()" class="btn btn-primary">
+            <button type="button" onclick="calculateFare()" class="btn btn-primary">
               Calculate Fare
             </button>
           </div>
+          <p id="fareStatus" class="form-status" role="status" aria-live="polite"></p>
 
           <div class="fare-result">
             <h3>Estimated Fare Details</h3>
@@ -142,25 +157,25 @@
                   <tr>
                     <td>Auto Rickshaw</td>
 
-                    <td id="autoFare">₹ 0</td>
+                    <td id="autoFare">—</td>
                   </tr>
 
                   <tr>
                     <td>E-Rickshaw</td>
 
-                    <td id="erickshawFare">₹ 0</td>
+                    <td id="erickshawFare">—</td>
                   </tr>
 
                   <tr>
                     <td>Taxi</td>
 
-                    <td id="taxiFare">₹ 0</td>
+                    <td id="taxiFare">—</td>
                   </tr>
 
                   <tr>
                     <td>Bus</td>
 
-                    <td id="busFare">₹ 0</td>
+                    <td id="busFare">—</td>
                   </tr>
                 </tbody>
               </table>

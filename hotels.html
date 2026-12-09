@@ -3,54 +3,51 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <title>Hotels & Dharamshalas | Ayodhya Sarthi</title>
-
-    <meta
-      name="description"
-      content="Find hotels, guest houses and dharamshalas in Ayodhya."
-    />
-
+    <meta name="description" content="Search current hotel, guest-house and dharamshala listings in Ayodhya. Confirm availability, prices and contact details directly with each provider." />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#FF6B00" />
+    <link rel="canonical" href="https://ayodhyasarthi.vercel.app/hotels.html" />
+    <title>Accommodation Search in Ayodhya | Ayodhya Sarthi</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ayodhya Sarthi" />
+    <meta property="og:title" content="Accommodation Search in Ayodhya | Ayodhya Sarthi" />
+    <meta property="og:description" content="Search current hotel, guest-house and dharamshala listings in Ayodhya. Confirm availability, prices and contact details directly with each provider." />
+    <meta property="og:url" content="https://ayodhyasarthi.vercel.app/hotels.html" />
+    <meta property="og:image" content="https://ayodhyasarthi.vercel.app/discription.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Accommodation Search in Ayodhya | Ayodhya Sarthi" />
+    <meta name="twitter:description" content="Search accommodation listings in Ayodhya and confirm details with providers." />
+    <meta name="twitter:image" content="https://ayodhyasarthi.vercel.app/discription.png" />
     <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="lang.css">
-    
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-    />
+    <link rel="stylesheet" href="lang.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   </head>
-
   <body>
-    <!-- HEADER -->
-
     <header>
       <div class="container">
-        <nav class="navbar">
+        <nav class="navbar" aria-label="Main navigation">
           <a href="index.html" class="logo">
-            <i class="fas fa-om"></i>
-
-            <div class="logo-text">
-              <h2>Ayodhya Sarthi</h2>
+            <i class="fas fa-om" aria-hidden="true"></i>
+            <span class="logo-text">
+              <strong>Ayodhya Sarthi</strong>
               <span>Your Digital Travel Companion</span>
-            </div>
+            </span>
           </a>
-
           <ul class="nav-links">
             <li><a href="index.html">Home</a></li>
             <li><a href="places.html">Tourist Places</a></li>
             <li><a href="fare.html">Fare Calculator</a></li>
             <li><a href="map.html">Live Map</a></li>
-            <li><a href="hotels.html">Hotels</a></li>
+            <li><a href="hotels.html" aria-current="page">Accommodation</a></li>
             <li><a href="complaint.html">Complaint</a></li>
             <li><a href="emergency.html">Emergency</a></li>
             <li><a href="contact.html">Contact</a></li>
             <li><a href="ai.html">AyodhyaSarthi AI</a></li>
-            <li><a href="developer.html">About Develper</a></li>
+            <li><a href="developer.html">About Developers</a></li>
           </ul>
-
-          <div class="hamburger">
-            <i class="fas fa-bars"></i>
-          </div>
+          <button class="hamburger" type="button" aria-label="Toggle navigation" aria-expanded="false">
+            <i class="fas fa-bars" aria-hidden="true"></i>
+          </button>
         </nav>
       </div>
     </header>
@@ -58,561 +55,138 @@
     <section class="hero">
       <div class="container">
         <div class="hero-content">
-          <h1>Hotels & Dharamshalas</h1>
-
-          <p>
-            Choose from premium hotels, budget accommodations and comfortable
-            dharamshalas across Ayodhya.
-          </p>
+          <h1>Accommodation in Ayodhya</h1>
+          <p>Search current listings and confirm room availability, rates, facilities and location directly with each accommodation provider.</p>
         </div>
       </div>
     </section>
 
-    <section class="section">
-      <div class="container">
-        <h2 class="section-title">Featured Hotels</h2>
-
-        <div class="card-grid">
-          <!-- HOTEL 1 -->
-
-          <div class="hotel-card">
-            <img
-              src="https://images.unsplash.com/photo-1566073771259-6a8506099945"
-              alt="Hotel"
-            />
-
-            <div class="card-content">
-              <h3>Royal Heritage Hotel</h3>
-
-              <p>Address: Ram Path, Ayodhya</p>
-
-              <p>Contact: +91 9876543210</p>
-
-              <p>Rating: ⭐ 4.8</p>
-
-              <p>Price: ₹3500 - ₹6500</p>
-
-              <p>
-                Facilities: WiFi, Restaurant, Parking, Room Service, AC Rooms
-              </p>
+    <main>
+      <section class="section">
+        <div class="container">
+          <h2 class="section-title">Search Current Listings</h2>
+          <p class="section-subtitle">Search opens Google Maps in a new tab. Ayodhya Sarthi does not verify listings, take bookings or publish live prices.</p>
+          <form
+            class="form-box"
+            id="accommodationSearch"
+            action="https://www.google.com/maps/search/"
+            method="get"
+            target="_blank"
+          >
+            <input type="hidden" name="api" value="1" />
+            <input type="hidden" name="query" id="accommodationQuery" value="hotels in Ayodhya" />
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="accommodationType">Type of stay</label>
+                <select id="accommodationType" required>
+                  <option value="hotels" selected>Hotels</option>
+                  <option value="guest houses">Guest houses</option>
+                  <option value="dharamshalas">Dharamshalas</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="accommodationLocation">Area or landmark</label>
+                <input id="accommodationLocation" type="text" value="Ayodhya" maxlength="100" required />
+              </div>
             </div>
-          </div>
+            <button class="btn btn-primary" type="submit">
+              <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+              Search Google Maps
+            </button>
+            <p class="form-status" id="accommodationStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
 
-          <!-- HOTEL 2 -->
-
-          <div class="hotel-card">
-            <img
-              src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa"
-              alt="Hotel"
-            />
-
-            <div class="card-content">
-              <h3>Saryu Residency</h3>
-
-              <p>Address: Near Ram Mandir</p>
-              <p>Contact: +91 9876543211</p>
-              <p>Rating: ⭐ 4.7</p>
-              <p>Price: ₹2800 - ₹5200</p>
-              <p>Facilities: WiFi, Family Rooms, Parking, Breakfast</p>
-            </div>
-          </div>
-
-          <!-- HOTEL 3 -->
-
-          <div class="hotel-card">
-            <img
-              src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267"
-              alt="Hotel"
-            />
-
-            <div class="card-content">
-              <h3>Ramayana Palace</h3>
-
-              <p>Address: Civil Lines</p>
-              <p>Contact: +91 9876543212</p>
-              <p>Rating: ⭐ 4.6</p>
-              <p>Price: ₹3000 - ₹5500</p>
-              <p>Facilities: AC Rooms, WiFi, Restaurant, Lift</p>
-            </div>
-          </div>
-
-          <!-- HOTEL 4 -->
-
-          <div class="hotel-card">
-            <img
-              src="https://images.unsplash.com/photo-1445019980597-93fa8acb246c"
-              alt="Hotel"
-            />
-
-            <div class="card-content">
-              <h3>Ayodhya Grand Inn</h3>
-
-              <p>Address: Faizabad Road</p>
-              <p>Contact: +91 9876543213</p>
-              <p>Rating: ⭐ 4.5</p>
-              <p>Price: ₹2500 - ₹4800</p>
-              <p>Facilities: WiFi, Restaurant, Parking, Laundry</p>
-            </div>
-          </div>
-
-          <!-- HOTEL 5 -->
-
-          <div class="hotel-card">
-            <img
-              src="https://images.unsplash.com/photo-1455587734955-081b22074882"
-              alt="Hotel"
-            />
-
-            <div class="card-content">
-              <h3>Mandir View Hotel</h3>
-
-              <p>Address: Ram Janmabhoomi Road</p>
-              <p>Contact: +91 9876543214</p>
-              <p>Rating: ⭐ 4.9</p>
-              <p>Price: ₹4500 - ₹8000</p>
-              <p>Facilities: Temple View, WiFi, Restaurant, Room Service</p>
-            </div>
-          </div>
-
-          <!-- HOTEL 6 -->
-
-          <div class="hotel-card">
-            <img
-              src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85"
-              alt="Hotel"
-            />
-
-            <div class="card-content">
-              <h3>Shree Ram Residency</h3>
-
-              <p>Address: Hanuman Garhi Road</p>
-              <p>Contact: +91 9876543215</p>
-              <p>Rating: ⭐ 4.4</p>
-              <p>Price: ₹2200 - ₹4000</p>
-              <p>Facilities: WiFi, AC, Parking, Lift</p>
-            </div>
-          </div>
-
-          <!-- HOTEL 7 -->
-
-          <div class="hotel-card">
-            <img
-              src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b"
-              alt="Hotel"
-            />
-
-            <div class="card-content">
-              <h3>Ayodhya Comfort Stay</h3>
-
-              <p>Address: Railway Station Road</p>
-              <p>Contact: +91 9876543216</p>
-              <p>Rating: ⭐ 4.3</p>
-              <p>Price: ₹1800 - ₹3500</p>
-              <p>Facilities: WiFi, Parking, Family Rooms</p>
-            </div>
-          </div>
-
-          <!-- HOTEL 8 -->
-
-          <div class="hotel-card">
-            <img
-              src="https://images.unsplash.com/photo-1521783988139-89397d761dce"
-              alt="Hotel"
-            />
-
-            <div class="card-content">
-              <h3>Saffron Palace</h3>
-
-              <p>Address: Ram Path</p>
-              <p>Contact: +91 9876543217</p>
-              <p>Rating: ⭐ 4.7</p>
-              <p>Price: ₹3200 - ₹6000</p>
-              <p>Facilities: Restaurant, WiFi, AC, Conference Hall</p>
-            </div>
-          </div>
-
-          <!-- HOTEL 9 -->
-
-          <div class="hotel-card">
-            <img
-              src="https://images.unsplash.com/photo-1564501049412-61c2a3083791"
-              alt="Hotel"
-            />
-
-            <div class="card-content">
-              <h3>Temple Crown Hotel</h3>
-
-              <p>Address: Near Kanak Bhawan</p>
-              <p>Contact: +91 9876543218</p>
-              <p>Rating: ⭐ 4.8</p>
-              <p>Price: ₹4000 - ₹7500</p>
-              <p>Facilities: Luxury Rooms, WiFi, Parking</p>
-            </div>
-          </div>
-
-          <!-- HOTEL 10 -->
-
-          <div class="hotel-card">
-            <img
-              src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461"
-              alt="Hotel"
-            />
-
-            <div class="card-content">
-              <h3>Saryu View Resort</h3>
-
-              <p>Address: Ram Ki Paidi</p>
-              <p>Contact: +91 9876543219</p>
-              <p>Rating: ⭐ 4.9</p>
-              <p>Price: ₹5000 - ₹9000</p>
-              <p>Facilities: River View, Pool, WiFi, Restaurant</p>
-            </div>
+      <section class="section">
+        <div class="container">
+          <h2 class="section-title">Choose a Stay Type</h2>
+          <div class="card-grid">
+            <article class="card">
+              <div class="card-content">
+                <h3>Hotels</h3>
+                <p>Compare current hotel listings, facilities and guest information through an external map search.</p>
+                <a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&amp;query=hotels+in+Ayodhya" target="_blank" rel="noopener noreferrer">Find hotels</a>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-content">
+                <h3>Guest houses</h3>
+                <p>Search guest-house listings and contact providers to confirm current availability and terms.</p>
+                <a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&amp;query=guest+houses+in+Ayodhya" target="_blank" rel="noopener noreferrer">Find guest houses</a>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-content">
+                <h3>Dharamshalas</h3>
+                <p>Search local dharamshalas. Check eligibility, facilities, opening details and charges directly.</p>
+                <a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&amp;query=dharamshalas+in+Ayodhya" target="_blank" rel="noopener noreferrer">Find dharamshalas</a>
+              </div>
+            </article>
           </div>
         </div>
-      </div>
-    </section>
-    <section class="section">
-      <div class="container">
-        <h2 class="section-title">More Recommended Hotels</h2>
+      </section>
 
-        <div class="card-grid">
-          <!-- HOTEL 11 -->
-
-          <div class="hotel-card">
-            <div class="card-content">
-              <h3>Ayodhya Elite Hotel</h3>
-              <p>Address: Airport Road</p>
-              <p>Contact: +91 9876543220</p>
-              <p>Rating: ⭐ 4.5</p>
-              <p>Price: ₹2500 - ₹5000</p>
-              <p>Facilities: WiFi, Parking, AC Rooms</p>
-            </div>
-          </div>
-
-          <!-- HOTEL 12 -->
-
-          <div class="hotel-card">
-            <div class="card-content">
-              <h3>Ram Darbar Residency</h3>
-              <p>Address: Ram Path</p>
-              <p>Contact: +91 9876543221</p>
-              <p>Rating: ⭐ 4.6</p>
-              <p>Price: ₹2800 - ₹5200</p>
-              <p>Facilities: WiFi, Restaurant, Lift</p>
-            </div>
-          </div>
-
-          <!-- HOTEL 13 -->
-
-          <div class="hotel-card">
-            <div class="card-content">
-              <h3>Ayodhya Palace Inn</h3>
-              <p>Address: Civil Lines</p>
-              <p>Contact: +91 9876543222</p>
-              <p>Rating: ⭐ 4.4</p>
-              <p>Price: ₹2200 - ₹4200</p>
-              <p>Facilities: WiFi, Family Rooms</p>
-            </div>
-          </div>
-
-          <!-- HOTEL 14 -->
-
-          <div class="hotel-card">
-            <div class="card-content">
-              <h3>Shree Residency</h3>
-              <p>Address: Hanuman Garhi Road</p>
-              <p>Contact: +91 9876543223</p>
-              <p>Rating: ⭐ 4.5</p>
-              <p>Price: ₹2400 - ₹4500</p>
-              <p>Facilities: AC, WiFi, Parking</p>
-            </div>
-          </div>
-
-          <!-- HOTEL 15 -->
-
-          <div class="hotel-card">
-            <div class="card-content">
-              <h3>Mandir Heritage Hotel</h3>
-              <p>Address: Near Ram Mandir</p>
-              <p>Contact: +91 9876543224</p>
-              <p>Rating: ⭐ 4.8</p>
-              <p>Price: ₹4500 - ₹7800</p>
-              <p>Facilities: Premium Rooms, WiFi</p>
-            </div>
-          </div>
-
-          <!-- HOTEL 16 -->
-
-          <div class="hotel-card">
-            <div class="card-content">
-              <h3>Royal Ayodhya Stay</h3>
-              <p>Address: Faizabad Road</p>
-              <p>Contact: +91 9876543225</p>
-              <p>Rating: ⭐ 4.3</p>
-              <p>Price: ₹1800 - ₹3500</p>
-              <p>Facilities: WiFi, Parking</p>
-            </div>
-          </div>
-
-          <!-- HOTEL 17 -->
-
-          <div class="hotel-card">
-            <div class="card-content">
-              <h3>Saryu Comfort Inn</h3>
-              <p>Address: Riverfront Area</p>
-              <p>Contact: +91 9876543226</p>
-              <p>Rating: ⭐ 4.7</p>
-              <p>Price: ₹3000 - ₹6200</p>
-              <p>Facilities: River View, WiFi</p>
-            </div>
-          </div>
-
-          <!-- HOTEL 18 -->
-
-          <div class="hotel-card">
-            <div class="card-content">
-              <h3>Ayodhya Plaza</h3>
-              <p>Address: Station Road</p>
-              <p>Contact: +91 9876543227</p>
-              <p>Rating: ⭐ 4.4</p>
-              <p>Price: ₹2300 - ₹4300</p>
-              <p>Facilities: Family Rooms, WiFi</p>
-            </div>
-          </div>
-
-          <!-- HOTEL 19 -->
-
-          <div class="hotel-card">
-            <div class="card-content">
-              <h3>Divine Stay Hotel</h3>
-              <p>Address: Ram Janmabhoomi Area</p>
-              <p>Contact: +91 9876543228</p>
-              <p>Rating: ⭐ 4.9</p>
-              <p>Price: ₹5000 - ₹8500</p>
-              <p>Facilities: Luxury Rooms, Restaurant</p>
-            </div>
-          </div>
-
-          <!-- HOTEL 20 -->
-
-          <div class="hotel-card">
-            <div class="card-content">
-              <h3>Ayodhya Premium Residency</h3>
-              <p>Address: Airport Link Road</p>
-              <p>Contact: +91 9876543229</p>
-              <p>Rating: ⭐ 4.6</p>
-              <p>Price: ₹3200 - ₹6200</p>
-              <p>Facilities: WiFi, AC, Parking</p>
-            </div>
-          </div>
+      <section class="section">
+        <div class="container">
+          <h2 class="section-title">Before You Book</h2>
+          <ul class="accommodation-checklist">
+            <li>Confirm the full address and distance from your intended destination.</li>
+            <li>Ask the provider directly about current rates, taxes, check-in rules and cancellation terms.</li>
+            <li>Use a trusted payment method and verify the booking with the accommodation.</li>
+          </ul>
+          <p>External map results and provider information are controlled by third parties and may change.</p>
         </div>
-      </div>
-    </section>
-
-    <!-- DHARAMSHALAS -->
-
-    <section class="section">
-      <div class="container">
-        <h2 class="section-title">Dharamshalas In Ayodhya</h2>
-
-        <div class="card-grid">
-          <div class="card">
-            <div class="card-content">
-              <h3>Shree Ram Dharamshala</h3>
-              <p>
-                Budget stay near Ram Mandir | ₹300-₹800 | Contact: +91
-                9000000001
-              </p>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card-content">
-              <h3>Saryu Dharamshala</h3>
-              <p>Near Ram Ki Paidi | ₹400-₹900 | Contact: +91 9000000002</p>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card-content">
-              <h3>Hanuman Seva Sadan</h3>
-              <p>Near Hanuman Garhi | ₹300-₹700 | Contact: +91 9000000003</p>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card-content">
-              <h3>Kanak Bhawan Dharamshala</h3>
-              <p>Family Rooms Available | ₹500-₹1000</p>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card-content">
-              <h3>Ram Bhakt Niwas</h3>
-              <p>Affordable Stay | ₹250-₹700</p>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card-content">
-              <h3>Tulsi Dharamshala</h3>
-              <p>Comfortable Rooms | ₹400-₹850</p>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card-content">
-              <h3>Ayodhya Pilgrim House</h3>
-              <p>Near Railway Station | ₹350-₹900</p>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card-content">
-              <h3>Sita Ram Dharamshala</h3>
-              <p>Clean Rooms | ₹300-₹800</p>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card-content">
-              <h3>Bhakti Sadan</h3>
-              <p>Budget Accommodation | ₹250-₹700</p>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card-content">
-              <h3>Divine Pilgrim Stay</h3>
-              <p>Near Major Temples | ₹500-₹1200</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FOOTER -->
+      </section>
+    </main>
 
     <footer>
       <div class="container">
         <div class="footer-grid">
           <div class="footer-column">
             <h3>Ayodhya Sarthi</h3>
-
-            <p>
-              Helping pilgrims and tourists find comfortable accommodation
-              across Ayodhya.
-            </p>
+            <p>Independent travel information for visitors to Ayodhya.</p>
           </div>
-
           <div class="footer-column">
             <h3>Quick Links</h3>
-
             <ul>
               <li><a href="index.html">Home</a></li>
-              <li><a href="places.html">Tourist Places</a></li>
-              <li><a href="fare.html">Fare Calculator</a></li>
-              <li><a href="map.html">Live Map</a></li>
+              <li><a href="places.html">Places</a></li>
+              <li><a href="map.html">Map</a></li>
+              <li><a href="contact.html">Contact</a></li>
             </ul>
           </div>
-
           <div class="footer-column">
-          <h3>Contact Information</h3>
-
-            <p>
-              <i class="fas fa-location-dot"></i>
-              Ayodhya, Uttar Pradesh, India
-            </p>
-
-            <p>
-              <i class="fas fa-phone"></i>
-              +91 6386863604
-            </p>
-<p>
-              <i class="fas fa-envelope"></i>
-              ayodhyasarthi@zohomail.in
-            </p>
-
-            <div class="social-links">
-              <a href="https://t.me/AyodhyaSarthi">
-                <i class="fab fa-telegram"></i>
-              </a>
-
-              <a href="https://www.instagram.com/_ayodhyasarthi_?igsh=MXZ4a3U5bGF6empqcQ==">
-                <i class="fab fa-instagram"></i>
-              </a>
-
-              <a href="https://whatsapp.com/channel/0029Vb96wDs4IBhBGhCLue0f">
-                <i class="fab fa-whatsapp"></i>
-              </a>
-
-              <a href="https://x.com/AyodhyaSarthi">
-                <i class="fab fa-x-twitter"></i>
-              </a>
-            </div>
+            <h3>Contact</h3>
+            <p><i class="fas fa-location-dot" aria-hidden="true"></i> Ayodhya, Uttar Pradesh, India</p>
+            <p><i class="fas fa-phone" aria-hidden="true"></i> <a href="tel:+916386863604">+91 63868 63604</a></p>
+            <p><i class="fas fa-envelope" aria-hidden="true"></i> <a href="mailto:ayodhyasarthi@zohomail.in">ayodhyasarthi@zohomail.in</a></p>
           </div>
         </div>
-
         <div class="footer-bottom">
-          <p>
-            © <span id="currentYear"></span>
-            Ayodhya Sarthi. All Rights Reserved.
-          </p>
+          <p>© <span id="currentYear"></span> Ayodhya Sarthi. All Rights Reserved.</p>
         </div>
       </div>
     </footer>
 
-    <!-- BACK TO TOP -->
-
-    <button
-      id="backToTop"
-      style="
-        display: none;
-        position: fixed;
-        right: 20px;
-        bottom: 20px;
-        width: 55px;
-        height: 55px;
-        border: none;
-        border-radius: 50%;
-        background: #ff6b00;
-        color: white;
-        font-size: 20px;
-        cursor: pointer;
-        z-index: 999;
-        justify-content: center;
-        align-items: center;
-        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-      "
-    >
-      <i class="fas fa-arrow-up"></i>
+    <div id="google_translate_element"></div>
+    <button class="language-btn" id="langBtn" type="button" aria-label="Choose page language" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm6.9 9h-3.1a15.5 15.5 0 00-1.2-5A8.03 8.03 0 0118.9 11zM12 4c.9 1.2 1.8 3.3 2.1 7H9.9c.3-3.7 1.2-5.8 2.1-7zM4.1 13h3.1c.1 1.8.5 3.5 1.2 5a8.03 8.03 0 01-4.3-5zm3.1-2H4.1a8.03 8.03 0 014.3-5c-.7 1.5-1.1 3.2-1.2 5zm4.8 9c-.9-1.2-1.8-3.3-2.1-7h4.2c-.3 3.7-1.2 5.8-2.1 7zm2.6-2c.7-1.5 1.1-3.2 1.2-5h3.1a8.03 8.03 0 01-4.3 5z"/></svg>
     </button>
-
-    <!-- Google Translate -->
-<div id="google_translate_element"></div>
-
-<!-- Floating Language Button -->
-<div class="language-btn" id="langBtn">
-  <svg viewBox="0 0 24 24">
-    <path d="M12 2a10 10 0 100 20 10 10 0 000-20zm6.9 9h-3.1a15.5 15.5 0 00-1.2-5A8.03 8.03 0 0118.9 11zM12 4c.9 1.2 1.8 3.3 2.1 7H9.9c.3-3.7 1.2-5.8 2.1-7zM4.1 13h3.1c.1 1.8.5 3.5 1.2 5a8.03 8.03 0 01-4.3-5zm3.1-2H4.1a8.03 8.03 0 014.3-5c-.7 1.5-1.1 3.2-1.2 5zm4.8 9c-.9-1.2-1.8-3.3-2.1-7h4.2c-.3 3.7-1.2 5.8-2.1 7zm2.6-2c.7-1.5 1.1-3.2 1.2-5h3.1a8.03 8.03 0 01-4.3 5z"/>
-  </svg>
-</div>
-
-<script>
-function googleTranslateElementInit() {
-  new google.translate.TranslateElement(
-    {
-      pageLanguage: "en",
-      autoDisplay: false,
-    },
-    "google_translate_element"
-  );
-}
-</script>
-
-<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
-
+    <script>
+      function googleTranslateElementInit() {
+        new google.translate.TranslateElement({ pageLanguage: "en", autoDisplay: false }, "google_translate_element");
+      }
+    </script>
+    <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+    <script>
+      document.getElementById("accommodationSearch").addEventListener("submit", function () {
+        const type = document.getElementById("accommodationType").value;
+        const location = document.getElementById("accommodationLocation").value.trim();
+        document.getElementById("accommodationQuery").value = `${type} in ${location}`;
+        document.getElementById("accommodationStatus").textContent = "Search opens an external map. Confirm all listing details with the provider.";
+      });
+    </script>
     <script src="app.js"></script>
     <script src="lang.js"></script>
   </body>

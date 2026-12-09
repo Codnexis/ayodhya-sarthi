@@ -9,12 +9,14 @@ const navLinks = document.querySelector(".nav-links");
 if (hamburger && navLinks) {
   hamburger.addEventListener("click", () => {
     navLinks.classList.toggle("active");
+    const isOpen = navLinks.classList.contains("active");
+    hamburger.setAttribute("aria-expanded", String(isOpen));
 
     const icon = hamburger.querySelector("i");
 
     if (!icon) return;
 
-    if (navLinks.classList.contains("active")) {
+    if (isOpen) {
       icon.classList.remove("fa-bars");
 
       icon.classList.add("fa-times");
@@ -34,6 +36,7 @@ document.querySelectorAll(".nav-links a").forEach((link) => {
   link.addEventListener("click", () => {
     if (window.innerWidth <= 768 && navLinks) {
       navLinks.classList.remove("active");
+      if (hamburger) hamburger.setAttribute("aria-expanded", "false");
 
       if (hamburger) {
         const icon = hamburger.querySelector("i");
@@ -47,6 +50,17 @@ document.querySelectorAll(".nav-links a").forEach((link) => {
     }
   });
 });
+
+if (hamburger && navLinks) {
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && navLinks.classList.contains("active")) {
+      navLinks.classList.remove("active");
+      hamburger.setAttribute("aria-expanded", "false");
+      hamburger.querySelector("i")?.classList.replace("fa-times", "fa-bars");
+      hamburger.focus();
+    }
+  });
+}
 
 /* ==========================
    STICKY HEADER EFFECT
@@ -115,25 +129,24 @@ function animateCounter(element) {
    COUNTER OBSERVER
 ========================== */
 
-const counterObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        animateCounter(entry.target);
-
-        counterObserver.unobserve(entry.target);
-      }
-    });
-  },
-
-  {
-    threshold: 0.5,
-  },
-);
-
-document.querySelectorAll(".counter").forEach((counter) => {
-  counterObserver.observe(counter);
-});
+if ("IntersectionObserver" in window) {
+  const counterObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          animateCounter(entry.target);
+          counterObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.5 },
+  );
+  document.querySelectorAll(".counter").forEach((counter) => {
+    counterObserver.observe(counter);
+  });
+} else {
+  document.querySelectorAll(".counter").forEach(animateCounter);
+}
 
 /* ==========================
    FAQ TOGGLE
@@ -173,31 +186,22 @@ const revealElements = document.querySelectorAll(
 `,
 );
 
-const revealObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.style.opacity = "1";
-
-        entry.target.style.transform = "translateY(0)";
-      }
-    });
-  },
-
-  {
-    threshold: 0.2,
-  },
-);
-
-revealElements.forEach((element) => {
-  element.style.opacity = "0";
-
-  element.style.transform = "translateY(40px)";
-
-  element.style.transition = "all 0.8s ease";
-
-  revealObserver.observe(element);
-});
+if ("IntersectionObserver" in window) {
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.2 },
+  );
+  revealElements.forEach((element) => revealObserver.observe(element));
+} else {
+  revealElements.forEach((element) => element.classList.add("is-visible"));
+}
 
 /* ==========================
    TOURIST PLACE SEARCH
@@ -216,7 +220,7 @@ if (placeSearch) {
 
       if (!title) return;
 
-      const text = title.innerText.toLowerCase();
+      const text = `${title.innerText} ${card.dataset.category || ""}`.toLowerCase();
 
       if (text.includes(value)) {
         card.style.display = "block";
@@ -231,52 +235,6 @@ if (placeSearch) {
    HOTEL SEARCH
 ========================== */
 
-const hotelSearch = document.getElementById("hotelSearch");
-
-if (hotelSearch) {
-  hotelSearch.addEventListener("keyup", () => {
-    const value = hotelSearch.value.toLowerCase().trim();
-
-    const hotels = document.querySelectorAll(".hotel-card");
-
-    hotels.forEach((hotel) => {
-      const heading = hotel.querySelector("h3");
-
-      if (!heading) return;
-
-      const hotelName = heading.innerText.toLowerCase();
-
-      if (hotelName.includes(value)) {
-        hotel.style.display = "block";
-      } else {
-        hotel.style.display = "none";
-      }
-    });
-  });
-}
-
-/* ==========================
-   HOTEL FILTER
-========================== */
-
-function filterHotels(category) {
-  const hotels = document.querySelectorAll(".hotel-card");
-
-  hotels.forEach((hotel) => {
-    const hotelCategory = hotel.getAttribute("data-category");
-
-    if (category === "all") {
-      hotel.style.display = "block";
-    } else if (hotelCategory === category) {
-      hotel.style.display = "block";
-    } else {
-      hotel.style.display = "none";
-    }
-  });
-}
-
-window.filterHotels = filterHotels;
-
 /* ==========================
    FARE CALCULATOR
 ========================== */
@@ -286,61 +244,55 @@ function calculateFare() {
 
   if (!distanceInput) return;
 
-  const distance = parseFloat(distanceInput.value);
+  const distance = Number(distanceInput.value);
+  const fareStatus = document.getElementById("fareStatus");
 
-  if (isNaN(distance) || distance <= 0) {
-    alert("Please enter a valid distance.");
+  if (!Number.isFinite(distance) || distance <= 0) {
+    if (fareStatus) fareStatus.textContent = "Enter a distance greater than zero.";
     return;
   }
 
-  /* --------------------------
-     REALISTIC FARE CALCULATION
-  ---------------------------*/
+  const rates = [
+    ["autoBaseFare", "autoRate", "autoFare"],
+    ["erickshawBaseFare", "erickshawRate", "erickshawFare"],
+    ["taxiBaseFare", "taxiRate", "taxiFare"],
+    ["busBaseFare", "busRate", "busFare"],
+  ];
+  const estimates = [];
 
-  // Auto: ₹15 base + ₹10/km
-  const autoFare = Math.round(15 + distance * 10);
+  for (const [baseId, rateId, resultId] of rates) {
+    const baseInput = document.getElementById(baseId);
+    const rateInput = document.getElementById(rateId);
+    const baseFare = baseInput ? Number(baseInput.value) : NaN;
+    const perKm = rateInput ? Number(rateInput.value) : NaN;
 
-  // E-Rickshaw: ₹10 up to 2 km, then ₹6/km
-  let erickshawFare;
-  if (distance <= 2) {
-    erickshawFare = 10;
-  } else {
-    erickshawFare = Math.round(10 + (distance - 2) * 6);
+    if (
+      !baseInput ||
+      !rateInput ||
+      baseInput.value.trim() === "" ||
+      rateInput.value.trim() === "" ||
+      !Number.isFinite(baseFare) ||
+      !Number.isFinite(perKm) ||
+      baseFare < 0 ||
+      perKm < 0
+    ) {
+      if (fareStatus) {
+        fareStatus.textContent = "Enter a quoted base fare and per-kilometre rate for each vehicle.";
+      }
+      return;
+    }
+
+    estimates.push({ resultId, amount: baseFare + distance * perKm });
   }
 
-  // Taxi: ₹20 base + ₹14/km
-  const taxiFare = Math.round(20 + distance * 14);
-
-  // Bus: ₹5 base + ₹2/km
-  const busFare = Math.round(5 + distance * 2);
-
-  /* --------------------------
-     SHOW RESULTS
-  ---------------------------*/
-
-  const auto = document.getElementById("autoFare");
-  const erickshaw = document.getElementById("erickshawFare");
-  const taxi = document.getElementById("taxiFare");
-  const bus = document.getElementById("busFare");
-
-  if (auto) {
-    auto.innerText = "₹ " + autoFare;
-    animateFareResult(auto);
-  }
-
-  if (erickshaw) {
-    erickshaw.innerText = "₹ " + erickshawFare;
-    animateFareResult(erickshaw);
-  }
-
-  if (taxi) {
-    taxi.innerText = "₹ " + taxiFare;
-    animateFareResult(taxi);
-  }
-
-  if (bus) {
-    bus.innerText = "₹ " + busFare;
-    animateFareResult(bus);
+  estimates.forEach(({ resultId, amount }) => {
+    const result = document.getElementById(resultId);
+    if (!result) return;
+    result.textContent = `₹ ${amount.toFixed(2)}`;
+    animateFareResult(result);
+  });
+  if (fareStatus) {
+    fareStatus.textContent = "Estimate uses only the rates you entered. Confirm the final fare with your transport provider.";
   }
 }
 
@@ -414,94 +366,42 @@ function animateFareResult(element) {
 const complaintForm = document.getElementById("complaintForm");
 
 if (complaintForm) {
-  complaintForm.addEventListener("submit", function (e) {
-    e.preventDefault();
-
-    const touristName =
-      document.getElementById("touristName")?.value.trim() || "";
-
-    const mobile = document.getElementById("mobileNumber")?.value.trim() || "";
-
-    const description =
-      document.getElementById("description")?.value.trim() || "";
+  complaintForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const touristName = document.getElementById("touristName").value.trim();
+    const mobile = document.getElementById("mobileNumber").value.trim();
+    const description = document.getElementById("description").value.trim();
+    const complaintStatus = document.getElementById("complaintStatus");
 
     if (touristName.length < 3) {
-      alert("Please enter a valid tourist name.");
-
+      complaintStatus.textContent = "Enter a name with at least three characters.";
       return;
     }
-
     if (!/^[0-9]{10}$/.test(mobile)) {
-      alert("Please enter a valid 10 digit mobile number.");
-
+      complaintStatus.textContent = "Enter a valid 10-digit mobile number.";
       return;
     }
-
     if (description.length < 20) {
-      alert("Complaint description should be at least 20 characters.");
-
+      complaintStatus.textContent = "Describe the issue in at least 20 characters.";
       return;
     }
 
-    alert("Complaint submitted successfully.");
-
-    complaintForm.reset();
-
-    const preview = document.getElementById("previewImage");
-
-    if (preview) {
-      preview.style.display = "none";
-
-      preview.src = "";
-    }
-  });
-}
-
-/* ==========================
-   CONTACT FORM VALIDATION
-========================== */
-
-const contactForm = document.getElementById("contactForm");
-
-if (contactForm) {
-  contactForm.addEventListener("submit", function (e) {
-    e.preventDefault();
-
-    const nameField = document.getElementById("name");
-
-    const emailField = document.getElementById("email");
-
-    const messageField = document.getElementById("message");
-
-    const name = nameField ? nameField.value.trim() : "";
-
-    const email = emailField ? emailField.value.trim() : "";
-
-    const message = messageField ? messageField.value.trim() : "";
-
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    if (name.length < 3) {
-      alert("Please enter a valid name.");
-
-      return;
-    }
-
-    if (!emailRegex.test(email)) {
-      alert("Please enter a valid email address.");
-
-      return;
-    }
-
-    if (message.length < 10) {
-      alert("Please enter a detailed message.");
-
-      return;
-    }
-
-    alert("Thank you for contacting Ayodhya Sarthi.");
-
-    contactForm.reset();
+    const fields = [
+      ["Name", touristName],
+      ["Mobile", mobile],
+      ["Vehicle number", document.getElementById("vehicleNumber").value.trim()],
+      ["Driver name", document.getElementById("driverName").value.trim()],
+      ["Charged fare", document.getElementById("chargedFare").value.trim()],
+      ["Expected fare", document.getElementById("expectedFare").value.trim()],
+      ["Complaint type", document.getElementById("complaintType").value],
+      ["Description", description],
+    ];
+    const body = fields.map(([label, value]) => `${label}: ${value || "Not provided"}`).join("\n");
+    const subject = encodeURIComponent("Ayodhya Sarthi travel-service complaint");
+    const message = encodeURIComponent(`${body}\n\nPlease review this draft before sending. Attach evidence manually if needed.`);
+    const email = "ayodhyasarthi@zohomail.in";
+    complaintStatus.textContent = "Your email app should open a draft. Review and send it there; no complaint is sent by this website.";
+    window.location.href = `mailto:${email}?subject=${subject}&body=${message}`;
   });
 }
 
@@ -548,62 +448,12 @@ function updateDateTime() {
 
   const time = now.toLocaleTimeString("en-IN");
 
-  liveTime.innerHTML = `${date} | ${time}`;
+  liveTime.textContent = `${date} | ${time}`;
 }
 
 updateDateTime();
 
 setInterval(updateDateTime, 1000);
-
-/* ==========================
-   FORM FIELD FOCUS EFFECT
-========================== */
-
-document.querySelectorAll("input, textarea, select").forEach((field) => {
-  field.addEventListener("focus", () => {
-    field.style.transition = "0.3s ease";
-
-    field.style.transform = "scale(1.02)";
-  });
-
-  field.addEventListener("blur", () => {
-    field.style.transform = "scale(1)";
-  });
-});
-
-/* ==========================
-   SUCCESS MESSAGE FUNCTION
-========================== */
-
-function showSuccessMessage(message) {
-  const box = document.createElement("div");
-
-  box.innerText = message;
-
-  box.style.position = "fixed";
-
-  box.style.top = "20px";
-
-  box.style.right = "20px";
-
-  box.style.padding = "15px 20px";
-
-  box.style.background = "#28a745";
-
-  box.style.color = "#fff";
-
-  box.style.borderRadius = "8px";
-
-  box.style.zIndex = "9999";
-
-  document.body.appendChild(box);
-
-  setTimeout(() => {
-    box.remove();
-  }, 3000);
-}
-
-
 
 /* ==========================
    BACK TO TOP BUTTON
@@ -638,33 +488,7 @@ if (backToTop) {
 const weatherBox = document.getElementById("weatherBox");
 
 if (weatherBox) {
-  weatherBox.innerHTML = `
-
-        <div class="weather-widget">
-
-            <h3>
-            🌤 Ayodhya Weather
-            </h3>
-
-            <p>
-            Temperature: 32°C
-            </p>
-
-            <p>
-            Humidity: 55%
-            </p>
-
-            <p>
-            Wind Speed: 10 km/h
-            </p>
-
-            <p>
-            Condition: Clear Sky
-            </p>
-
-        </div>
-
-    `;
+  weatherBox.textContent = "Live weather data is not connected. Check a current weather service before travelling.";
 }
 
 /* ==========================
@@ -674,33 +498,7 @@ if (weatherBox) {
 const newsTicker = document.getElementById("newsTicker");
 
 if (newsTicker) {
-  const messages = [
-    "🙏 Welcome to Ayodhya Sarthi Tourism Portal",
-
-    "🚩 Explore Ram Janmabhoomi and Ayodhya's sacred heritage",
-
-    "🛺 Use Fare Calculator before hiring transport",
-
-    "🏨 Book hotels and dharamshalas with ease",
-
-    "🚨 Emergency services available 24×7",
-
-    "🗺 Live Map helps you navigate Ayodhya easily",
-  ];
-
-  let currentIndex = 0;
-
-  newsTicker.innerText = messages[currentIndex];
-
-  setInterval(() => {
-    currentIndex++;
-
-    if (currentIndex >= messages.length) {
-      currentIndex = 0;
-    }
-
-    newsTicker.innerText = messages[currentIndex];
-  }, 4000);
+  newsTicker.textContent = "Opening times, prices and local services can change. Confirm current details with official providers.";
 }
 
 /* ==========================
@@ -735,65 +533,9 @@ window.addEventListener("load", () => {
    CARD HOVER EFFECT
 ========================== */
 
-document.querySelectorAll(".card, .hotel-card, .place-card").forEach((card) => {
-  card.addEventListener("mouseenter", () => {
-    card.style.transition = "0.3s ease";
-
-    card.style.transform = "translateY(-6px)";
-  });
-
-  card.addEventListener("mouseleave", () => {
-    card.style.transform = "translateY(0)";
-  });
-});
-
-/* ==========================
-   BUTTON RIPPLE EFFECT
-========================== */
-
-document.querySelectorAll(".btn").forEach((button) => {
-  button.addEventListener("click", function (e) {
-    const ripple = document.createElement("span");
-
-    const rect = this.getBoundingClientRect();
-
-    const size = Math.max(rect.width, rect.height);
-
-    ripple.style.width = size + "px";
-
-    ripple.style.height = size + "px";
-
-    ripple.style.left = e.clientX - rect.left - size / 2 + "px";
-
-    ripple.style.top = e.clientY - rect.top - size / 2 + "px";
-
-    ripple.classList.add("ripple");
-
-    this.appendChild(ripple);
-
-    setTimeout(() => {
-      ripple.remove();
-    }, 600);
-  });
-});
-
 /* ==========================
    PAGE READY MESSAGE
 ========================== */
-
-document.addEventListener("DOMContentLoaded", () => {
-  console.log("Ayodhya Sarthi Loaded Successfully 🚀");
-});
-
-/* ==========================
-   FINAL INITIALIZATION
-========================== */
-
-function initializeSite() {
-  console.log("Tourism Portal Ready");
-}
-
-initializeSite();
 
 /* =====================================================
    END OF APP.JS

@@ -4,12 +4,24 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Tourist Places | Ayodhya Sarthi</title>
+    <title>Tourist Places in Ayodhya | Temples, Ghats &amp; Heritage</title>
 
     <meta
       name="description"
-      content="Explore famous tourist attractions of Ayodhya including Ram Janmabhoomi, Hanuman Garhi, Kanak Bhawan and many more."
+      content="Explore Ayodhya attractions including Ram Janmabhoomi, Hanuman Garhi, Kanak Bhawan, riverfront sites and other local landmarks."
     />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://ayodhyasarthi.vercel.app/places.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ayodhya Sarthi" />
+    <meta property="og:title" content="Tourist Places in Ayodhya | Temples, Ghats &amp; Heritage" />
+    <meta property="og:description" content="Explore Ayodhya attractions including Ram Janmabhoomi, Hanuman Garhi, Kanak Bhawan, riverfront sites and other local landmarks." />
+    <meta property="og:url" content="https://ayodhyasarthi.vercel.app/places.html" />
+    <meta property="og:image" content="https://ayodhyasarthi.vercel.app/discription.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Tourist Places in Ayodhya | Temples, Ghats &amp; Heritage" />
+    <meta name="twitter:description" content="Explore Ayodhya attractions including Ram Janmabhoomi, Hanuman Garhi, Kanak Bhawan and riverfront sites." />
+    <meta name="twitter:image" content="https://ayodhyasarthi.vercel.app/discription.png" />
 
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="lang.css">
@@ -77,18 +89,18 @@
       <div class="container">
         <h2 class="section-title">Find Tourist Places</h2>
 
-        <input
-          type="text"
-          id="placeSearch"
-          placeholder="Search Tourist Place..."
-          style="
-            width: 100%;
-            padding: 15px;
-            border: 1px solid #ddd;
-            border-radius: 10px;
-            margin-top: 20px;
-          "
-        />
+        <div class="place-filters">
+          <label class="sr-only" for="placeSearch">Search attractions</label>
+          <input type="search" id="placeSearch" placeholder="Search attractions..." />
+          <label class="sr-only" for="placeCategory">Filter by type</label>
+          <select id="placeCategory">
+            <option value="all">All types</option>
+            <option value="temple">Temples</option>
+            <option value="heritage">Heritage</option>
+            <option value="riverfront">Riverfront</option>
+            <option value="cultural">Cultural sites</option>
+          </select>
+        </div>
       </div>
     </section>
 
@@ -99,7 +111,7 @@
         <div class="card-grid">
           <!-- RAM JANMABHOOMI -->
 
-          <div class="card place-card">
+          <div class="card place-card" data-category="temple">
             <div class="card-image">
               <img
                 src="rammandir.png?q=80&w=1200"
@@ -116,13 +128,6 @@
                 devotees from across the world.
               </p>
 
-              <div class="place-meta">
-                <span>⏰ 6:00 AM - 10:00 PM</span>
-                <span>🎟 Free Entry</span>
-                <span>📍 City Center</span>
-                <span>⭐ 5.0 Rating</span>
-              </div>
-
               <a
                 href="https://maps.google.com"
                 target="_blank"
@@ -135,7 +140,7 @@
 
           <!-- HANUMAN GARHI -->
 
-          <div class="card place-card">
+          <div class="card place-card" data-category="temple">
             <div class="card-image">
               <img
                 src="hanumangarhi.jpg?q=80&w=1200"
@@ -152,13 +157,6 @@
                 panoramic views of Ayodhya.
               </p>
 
-              <div class="place-meta">
-                <span>⏰ 5:00 AM - 11:00 PM</span>
-                <span>🎟 Free Entry</span>
-                <span>📍 1.5 KM</span>
-                <span>⭐ 4.9 Rating</span>
-              </div>
-
               <a
                 href="https://maps.google.com"
                 target="_blank"
@@ -171,7 +169,7 @@
 
           <!-- KANAK BHAWAN -->
 
-          <div class="card place-card">
+          <div class="card place-card" data-category="temple">
             <div class="card-image">
               <img
                 src="kanakbhawan.png?q=80&w=1200"
@@ -187,13 +185,6 @@
                 Famous for its beautiful architecture and peaceful atmosphere.
               </p>
 
-              <div class="place-meta">
-                <span>⏰ 7:00 AM - 9:00 PM</span>
-                <span>🎟 Free Entry</span>
-                <span>📍 2 KM</span>
-                <span>⭐ 4.8 Rating</span>
-              </div>
-
               <a
                 href="https://maps.google.com"
                 target="_blank"
@@ -206,7 +197,7 @@
 
           <!-- RAM KI PAIDI -->
 
-          <div class="card place-card">
+          <div class="card place-card" data-category="riverfront">
             <div class="card-image">
               <img
                 src="rampaidi.png?q=80&w=1200"
@@ -222,13 +213,6 @@
                 River. Known for spiritual bathing and evening aarti ceremonies.
               </p>
 
-              <div class="place-meta">
-                <span>⏰ Open 24 Hours</span>
-                <span>🎟 Free Entry</span>
-                <span>📍 3 KM</span>
-                <span>⭐ 4.8 Rating</span>
-              </div>
-
               <a
                 href="https://maps.google.com"
                 target="_blank"
@@ -241,7 +225,7 @@
 
           <!-- NAGESHWARNATH -->
 
-          <div class="card place-card">
+          <div class="card place-card" data-category="temple">
             <div class="card-image">
               <img
                 src="nageshwar.png?q=80&w=1200"
@@ -258,13 +242,6 @@
                 celebrations.
               </p>
 
-              <div class="place-meta">
-                <span>⏰ 5:00 AM - 9:00 PM</span>
-                <span>🎟 Free Entry</span>
-                <span>📍 3.5 KM</span>
-                <span>⭐ 4.7 Rating</span>
-              </div>
-
               <a
                 href="https://maps.google.com"
                 target="_blank"
@@ -276,7 +253,7 @@
           </div>
           <!-- GUPTAR GHAT -->
 
-          <div class="card place-card">
+          <div class="card place-card" data-category="riverfront">
             <div class="card-image">
               <img
                 src="guptar.png?q=80&w=1200"
@@ -293,13 +270,6 @@
                 place on the banks of the Saryu River.
               </p>
 
-              <div class="place-meta">
-                <span>⏰ Open 24 Hours</span>
-                <span>🎟 Free Entry</span>
-                <span>📍 8 KM</span>
-                <span>⭐ 4.7 Rating</span>
-              </div>
-
               <a
                 href="https://maps.google.com"
                 target="_blank"
@@ -312,7 +282,7 @@
 
           <!-- TULSI SMARAK BHAWAN -->
 
-          <div class="card place-card">
+          <div class="card place-card" data-category="cultural">
             <div class="card-image">
               <img
                 src="Tulsi.png?q=80&w=1200"
@@ -329,13 +299,6 @@
                 programs.
               </p>
 
-              <div class="place-meta">
-                <span>⏰ 9:00 AM - 6:00 PM</span>
-                <span>🎟 ₹20 Entry</span>
-                <span>📍 4 KM</span>
-                <span>⭐ 4.5 Rating</span>
-              </div>
-
               <a
                 href="https://maps.google.com"
                 target="_blank"
@@ -348,7 +311,7 @@
 
           <!-- MANI PARVAT -->
 
-          <div class="card place-card">
+          <div class="card place-card" data-category="heritage">
             <div class="card-image">
               <img
                 src="mani-parvat.png?q=80&w=1200"
@@ -365,13 +328,6 @@
                 city views.
               </p>
 
-              <div class="place-meta">
-                <span>⏰ 7:00 AM - 7:00 PM</span>
-                <span>🎟 Free Entry</span>
-                <span>📍 5 KM</span>
-                <span>⭐ 4.6 Rating</span>
-              </div>
-
               <a
                 href="https://maps.google.com"
                 target="_blank"
@@ -384,7 +340,7 @@
 
           <!-- DASHRATH MAHAL -->
 
-          <div class="card place-card">
+          <div class="card place-card" data-category="heritage">
             <div class="card-image">
               <img
                 src="dashrath-mahal.png?q=80&w=1200"
@@ -401,13 +357,6 @@
                 to Ramayana.
               </p>
 
-              <div class="place-meta">
-                <span>⏰ 6:00 AM - 9:00 PM</span>
-                <span>🎟 Free Entry</span>
-                <span>📍 2 KM</span>
-                <span>⭐ 4.8 Rating</span>
-              </div>
-
               <a
                 href="https://maps.google.com"
                 target="_blank"
@@ -420,7 +369,7 @@
 
           <!-- SARYU RIVER -->
 
-          <div class="card place-card">
+          <div class="card place-card" data-category="riverfront">
             <div class="card-image">
               <img
                 src="saryu.png?q=80&w=1200"
@@ -437,13 +386,6 @@
                 and evening aarti.
               </p>
 
-              <div class="place-meta">
-                <span>⏰ Open 24 Hours</span>
-                <span>🎟 Free Entry</span>
-                <span>📍 Across Ayodhya</span>
-                <span>⭐ 5.0 Rating</span>
-              </div>
-
               <a
                 href="https://maps.google.com"
                 target="_blank"
@@ -453,6 +395,9 @@
               </a>
             </div>
           </div>
+          <p id="noPlacesFound" class="form-status" role="status" aria-live="polite" hidden>
+            No places match this search. Try another name or category.
+          </p>
         </div>
       </div>
     </section>
