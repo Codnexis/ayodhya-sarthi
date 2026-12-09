@@ -25,6 +25,41 @@
       rel="stylesheet"
       href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
     />
+    <style>
+      .hero {
+        min-height: min(60vh, 560px);
+      }
+
+      .map-toolbar {
+        display: flex;
+        justify-content: flex-end;
+        margin-bottom: 16px;
+      }
+
+      .map-status,
+      .route-status {
+        min-height: 1.7em;
+        margin-top: 12px;
+        color: #555;
+      }
+
+      .map-status:empty,
+      .route-status:empty {
+        display: none;
+      }
+
+      .route-summary {
+        margin-top: 12px;
+        font-weight: 600;
+        color: #8b0000;
+      }
+
+      @media (max-width: 576px) {
+        .map-toolbar .btn {
+          width: 100%;
+        }
+      }
+    </style>
   </head>
 
   <body>
@@ -88,7 +123,18 @@
           sites.
         </p>
 
-        <div id="map"></div>
+        <div class="map-toolbar">
+          <button class="btn btn-secondary" id="locateMe" type="button">
+            <i class="fas fa-location-crosshairs" aria-hidden="true"></i>
+            Use my location
+          </button>
+        </div>
+        <div
+          id="map"
+          role="application"
+          aria-label="Interactive map of Ayodhya tourist attractions"
+        ></div>
+        <p class="map-status" id="mapStatus" role="status" aria-live="polite"></p>
       </div>
     </section>
 
@@ -98,35 +144,30 @@
       <div class="container">
         <h2 class="section-title">Route Planner</h2>
 
-        <div class="form-box">
+        <form class="form-box" id="routePlanner">
           <div class="form-grid">
             <div class="form-group">
-              <label> Starting Point </label>
-
-              <select>
-                <option>Ram Janmabhoomi</option>
-                <option>Hanuman Garhi</option>
-                <option>Kanak Bhawan</option>
-                <option>Ram Ki Paidi</option>
-                <option>Guptar Ghat</option>
+              <label for="routeStart">Starting Point</label>
+              <select id="routeStart" name="start" required>
+                <option value="" selected disabled>Choose a starting point</option>
               </select>
             </div>
 
             <div class="form-group">
-              <label> Destination </label>
-
-              <select>
-                <option>Ram Janmabhoomi</option>
-                <option>Hanuman Garhi</option>
-                <option>Kanak Bhawan</option>
-                <option>Ram Ki Paidi</option>
-                <option>Guptar Ghat</option>
+              <label for="routeDestination">Destination</label>
+              <select id="routeDestination" name="destination" required>
+                <option value="" selected disabled>Choose a destination</option>
               </select>
             </div>
           </div>
 
-          <button class="btn btn-primary">Find Route</button>
-        </div>
+          <button class="btn btn-primary" id="findRoute" type="submit">
+            <i class="fas fa-route" aria-hidden="true"></i>
+            Find Route
+          </button>
+          <p class="route-status" id="routeStatus" role="status" aria-live="polite"></p>
+          <p class="route-summary" id="routeSummary" aria-live="polite"></p>
+        </form>
       </div>
     </section>
 
@@ -389,46 +430,156 @@ function googleTranslateElementInit() {
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
     <script>
-      /* AYODHYA MAP */
+      (() => {
+        const places = [
+          { name: "Ram Janmabhoomi", coordinates: [26.7996, 82.2042], category: "religious" },
+          { name: "Hanuman Garhi", coordinates: [26.802, 82.199], category: "religious" },
+          { name: "Kanak Bhawan", coordinates: [26.8015, 82.2065], category: "religious" },
+          { name: "Ram Ki Paidi", coordinates: [26.81, 82.21], category: "attraction" },
+          { name: "Guptar Ghat", coordinates: [26.775, 82.18], category: "attraction" },
+        ];
+        const map = L.map("map").setView([26.7996, 82.2042], 14);
+        const mapStatus = document.getElementById("mapStatus");
+        const routeStatus = document.getElementById("routeStatus");
+        const routeSummary = document.getElementById("routeSummary");
+        const routeStart = document.getElementById("routeStart");
+        const routeDestination = document.getElementById("routeDestination");
+        const findRouteButton = document.getElementById("findRoute");
+        const attractionMarkers = L.featureGroup().addTo(map);
+        let currentLocationMarker;
+        let routeLine;
+        let routeRequestId = 0;
 
-      const map = L.map("map").setView([26.7996, 82.2042], 13);
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+          maxZoom: 19,
+        }).addTo(map);
 
-      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        attribution: "© OpenStreetMap",
-      }).addTo(map);
+        places.forEach((place) => {
+          const color = place.category === "religious" ? "#d64024" : "#2563eb";
+          const marker = L.circleMarker(place.coordinates, {
+            radius: 9,
+            color: "#fff",
+            weight: 2,
+            fillColor: color,
+            fillOpacity: 1,
+          }).bindPopup(`<strong>${place.name}</strong>`);
 
-      /* TOURIST PLACES */
+          marker.addTo(attractionMarkers);
 
-      L.marker([26.7996, 82.2042]).addTo(map).bindPopup("Ram Janmabhoomi");
+          [routeStart, routeDestination].forEach((select) => {
+            const option = document.createElement("option");
+            option.value = place.name;
+            option.textContent = place.name;
+            select.appendChild(option);
+          });
+        });
+        map.fitBounds(attractionMarkers.getBounds(), { padding: [30, 30], maxZoom: 14 });
 
-      L.marker([26.802, 82.199]).addTo(map).bindPopup("Hanuman Garhi");
+        function setMapMessage(message) {
+          mapStatus.textContent = message;
+        }
 
-      L.marker([26.8015, 82.2065]).addTo(map).bindPopup("Kanak Bhawan");
+        function showCurrentLocation() {
+          if (!navigator.geolocation) {
+            setMapMessage("Your browser does not support location access.");
+            return;
+          }
 
-      L.marker([26.81, 82.21]).addTo(map).bindPopup("Ram Ki Paidi");
+          setMapMessage("Finding your location…");
+          navigator.geolocation.getCurrentPosition(
+            (position) => {
+              const coordinates = [
+                position.coords.latitude,
+                position.coords.longitude,
+              ];
+              if (currentLocationMarker) {
+                currentLocationMarker.setLatLng(coordinates);
+              } else {
+                currentLocationMarker = L.circleMarker(coordinates, {
+                  radius: 9,
+                  color: "#fff",
+                  weight: 2,
+                  fillColor: "#16a34a",
+                  fillOpacity: 1,
+                }).addTo(map).bindPopup("Your location");
+              }
+              map.setView(coordinates, 16);
+              currentLocationMarker.openPopup();
+              setMapMessage("Your location is shown on the map.");
+            },
+            (error) => {
+              const message = error.code === error.PERMISSION_DENIED
+                ? "Location permission was denied. Allow location access in your browser and try again."
+                : error.code === error.POSITION_UNAVAILABLE
+                  ? "Your location is currently unavailable. Please try again."
+                  : "Finding your location timed out. Please try again.";
+              setMapMessage(message);
+            },
+            { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 },
+          );
+        }
 
-      L.marker([26.775, 82.18]).addTo(map).bindPopup("Guptar Ghat");
+        document.getElementById("locateMe").addEventListener("click", showCurrentLocation);
 
-      /* USER LOCATION */
+        document.getElementById("routePlanner").addEventListener("submit", async (event) => {
+          event.preventDefault();
+          const start = places.find((place) => place.name === routeStart.value);
+          const destination = places.find((place) => place.name === routeDestination.value);
 
-      if (navigator.geolocation) {
-        navigator.geolocation.getCurrentPosition(
-          function (position) {
-            const lat = position.coords.latitude;
+          if (!start || !destination) {
+            routeStatus.textContent = "Choose both a starting point and a destination.";
+            return;
+          }
+          if (start === destination) {
+            routeStatus.textContent = "Choose two different places to find a route.";
+            return;
+          }
 
-            const lng = position.coords.longitude;
+          const requestId = ++routeRequestId;
+          findRouteButton.disabled = true;
+          routeStatus.textContent = "Finding the driving route…";
+          routeSummary.textContent = "";
+          if (routeLine) {
+            map.removeLayer(routeLine);
+            routeLine = null;
+          }
 
-            L.marker([lat, lng])
-              .addTo(map)
-              .bindPopup("Your Location")
-              .openPopup();
-          },
+          const startCoordinates = start.coordinates;
+          const destinationCoordinates = destination.coordinates;
+          const routeUrl = `https://router.project-osrm.org/route/v1/driving/${startCoordinates[1]},${startCoordinates[0]};${destinationCoordinates[1]},${destinationCoordinates[0]}?overview=full&geometries=geojson`;
 
-          function () {
-            console.log("Location permission denied");
-          },
-        );
-      }
+          try {
+            const response = await fetch(routeUrl);
+            if (!response.ok) {
+              throw new Error(`Routing service returned ${response.status}`);
+            }
+            const data = await response.json();
+            if (data.code !== "Ok" || !data.routes || !data.routes.length) {
+              throw new Error(data.message || "No route was found.");
+            }
+            if (requestId !== routeRequestId) return;
+
+            const route = data.routes[0];
+            routeLine = L.geoJSON(route.geometry, {
+              style: { color: "#ff6b00", weight: 6, opacity: 0.85 },
+            }).addTo(map);
+            map.fitBounds(routeLine.getBounds(), { padding: [30, 30] });
+            const distance = (route.distance / 1000).toFixed(1);
+            const duration = Math.max(1, Math.round(route.duration / 60));
+            routeSummary.textContent = `${start.name} to ${destination.name}: ${distance} km · about ${duration} min by road.`;
+            routeStatus.textContent = "Driving route shown on the map.";
+          } catch (error) {
+            if (requestId !== routeRequestId) return;
+            console.error("Could not find a route:", error);
+            routeStatus.textContent = "Could not load a driving route. Check your internet connection and try again.";
+          } finally {
+            if (requestId === routeRequestId) {
+              findRouteButton.disabled = false;
+            }
+          }
+        });
+      })();
     </script>
 
     <script src="app.js"></script>
